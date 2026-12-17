@@ -6,6 +6,8 @@
   <title>Cap d’Or — Restobar in Downtown Cairo</title>
   <meta name="description" content="Cap d’Or, a restobar in downtown Cairo since 1908. See the menu, upcoming events and book a table.">
   <meta name="theme-color" content="#14110d">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <script>
     document.documentElement.classList.add('js');
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('rm');
@@ -153,12 +155,6 @@
       content: ""; position: absolute; inset: 0; opacity: .5;
       background: repeating-linear-gradient(90deg, transparent 0 120px, rgba(243, 234, 217, .025) 120px 121px);
     }
-    .hero-art { position: absolute; bottom: 7vh; z-index: -1; pointer-events: none; }
-    .hero-art.l { left: max(2vw, 12px); width: min(16vw, 190px); }
-    .hero-art.r { right: max(4vw, 16px); height: min(62vh, 520px); }
-    .hero-art.r svg { height: 100%; width: auto; }
-    .hero-art::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: -6px; height: 14px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.6), transparent); }
-    .has-hero-photo .hero-art { display: none; }
     .hero-inner { text-align: center; padding: calc(var(--head-h) + 40px) 0 150px; display: grid; justify-items: center; gap: 22px; }
     .hero h1 { font: 300 clamp(4.4rem, 15vw, 11.5rem)/.86 var(--serif); letter-spacing: -.02em; }
     .hero h1 em { font-style: italic; color: var(--gold-2); }
@@ -203,8 +199,8 @@
     .art-1908 { background: radial-gradient(70% 60% at 50% 40%, rgba(142, 42, 34, .9), #3d120e 70%, #1c0b08); }
     .art-1908 b { font: italic 300 clamp(5rem, 13vw, 10rem)/1 var(--serif); color: var(--gold-2); letter-spacing: -.03em; }
     .art-1908 small { position: absolute; bottom: 16%; font: 600 .68rem/1 var(--sans); letter-spacing: .34em; text-transform: uppercase; color: var(--text); }
-    .art-bottle { background: radial-gradient(60% 55% at 50% 60%, rgba(217, 164, 65, .45), rgba(28, 24, 18, 1) 72%); }
-    .art-bottle svg { height: 78%; width: auto; filter: drop-shadow(0 24px 30px rgba(0,0,0,.55)); }
+    .art-logo { background: radial-gradient(60% 55% at 50% 50%, rgba(217, 164, 65, .22), rgba(14, 12, 9, 1) 72%); }
+    .art-logo img { width: 72%; height: auto; filter: drop-shadow(0 18px 40px rgba(0, 0, 0, .6)); }
     .art-street { background: linear-gradient(160deg, #2a221a, #14110d); }
     .art-street .sign { border: 1px solid var(--gold); padding: 22px 28px; text-align: center; display: grid; gap: 10px; color: var(--text); }
     .art-street .sign b { font: 300 clamp(1.8rem, 3.4vw, 2.6rem)/1.05 var(--serif); }
@@ -353,8 +349,6 @@
     .js:not(.rm) [data-split].in .w > span { transform: none; }
     .js:not(.rm) [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: calc(var(--d, 0) * 110ms); }
     .js:not(.rm) [data-reveal].in { opacity: 1; transform: none; }
-    .js:not(.rm) .hero-art { opacity: 0; transition: opacity 1.6s ease .5s; }
-    .js:not(.rm) .ready .hero-art { opacity: 1; }
     .parallax { will-change: transform; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
@@ -391,10 +385,6 @@
     .is-phone .tab[aria-selected="true"] { border-color: var(--gold); background: rgba(217, 164, 65, .08); }
     .is-phone .tab[aria-selected="true"] .tab-name { transform: none; }
     .is-phone .event { grid-template-columns: 1fr; gap: 14px; }
-    .is-phone .hero-art { bottom: 150px; }
-    .is-phone .hero-art.l { display: none; }
-    .is-phone .hero-art.r { height: min(30vh, 260px); right: -14px; }
-    html.is-phone:not(.rm) .ready .hero-art { opacity: .75; }
     .is-phone .hero-inner { padding-bottom: 170px; }
     .is-phone .hero-facts .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .is-phone .hero-facts .wrap > :last-child { grid-column: 1 / -1; }
@@ -403,7 +393,6 @@
     .is-phone .ribbon { padding: 16px 0; }
     .is-phone .hero-frame { inset: calc(var(--head-h) + 8px) 10px 10px; }
     @media (max-height: 760px) { .is-phone .hero .desc { display: none; } }
-    @media (max-height: 620px) { .hero-art { display: none; } }
     @media (max-width: 420px) { .is-phone .hero .eyebrow::before { display: none; } .is-phone .hero .eyebrow { letter-spacing: .2em; } }
 
     /* =====================================================================
@@ -473,6 +462,7 @@
     /* footer: gold hairline and a small 1908 seal */
     footer { position: relative; border-top: 0; }
     footer::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: var(--hair); opacity: .7; }
+    .seal-logo { width: 88px; height: 88px; margin-bottom: 22px; }
     .seal { width: 74px; height: 74px; border-radius: 50%; border: 1px solid rgba(217, 164, 65, .6); display: grid; place-items: center; margin-bottom: 22px; position: relative; color: var(--gold); }
     .seal::before { content: ""; position: absolute; inset: 4px; border-radius: 50%; border: 1px solid rgba(217, 164, 65, .3); }
     .seal span { font: italic 400 1.15rem/1 var(--serif); letter-spacing: .04em; }
@@ -483,132 +473,6 @@
   <a class="skip" href="#main">Skip to content</a>
   <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
-                <!-- Bottle glass: dark green with a bright reflection band and a softer one on the other side -->
-                <linearGradient id="gBody" x1="0" x2="1">
-                  <stop offset="0" stop-color="#020805"/>
-                  <stop offset=".08" stop-color="#06150d"/>
-                  <stop offset=".2" stop-color="#14402b"/>
-                  <stop offset=".27" stop-color="#2c6a4a"/>
-                  <stop offset=".33" stop-color="#123826"/>
-                  <stop offset=".55" stop-color="#0b2618"/>
-                  <stop offset=".78" stop-color="#174a33"/>
-                  <stop offset=".9" stop-color="#0a2116"/>
-                  <stop offset="1" stop-color="#020805"/>
-                </linearGradient>
-                <linearGradient id="gBodyV" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#000" stop-opacity=".1"/>
-                  <stop offset=".3" stop-color="#000" stop-opacity="0"/>
-                  <stop offset=".86" stop-color="#000" stop-opacity="0"/>
-                  <stop offset="1" stop-color="#000" stop-opacity=".45"/>
-                </linearGradient>
-                <linearGradient id="gSpec" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#fff" stop-opacity="0"/>
-                  <stop offset=".12" stop-color="#fff" stop-opacity=".55"/>
-                  <stop offset=".7" stop-color="#fff" stop-opacity=".28"/>
-                  <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-                </linearGradient>
-                <linearGradient id="gSpecH" x1="0" x2="1">
-                  <stop offset="0" stop-color="#fff" stop-opacity="0"/>
-                  <stop offset=".5" stop-color="#fff" stop-opacity="1"/>
-                  <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-                </linearGradient>
-                <linearGradient id="gBase" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#5fae84" stop-opacity="0"/>
-                  <stop offset=".6" stop-color="#5fae84" stop-opacity=".28"/>
-                  <stop offset="1" stop-color="#9fdcb9" stop-opacity=".45"/>
-                </linearGradient>
-                <!-- Foil capsule -->
-                <linearGradient id="gFoil" x1="0" x2="1">
-                  <stop offset="0" stop-color="#4a3310"/>
-                  <stop offset=".18" stop-color="#b8862f"/>
-                  <stop offset=".3" stop-color="#f8dc92"/>
-                  <stop offset=".42" stop-color="#c8963d"/>
-                  <stop offset=".7" stop-color="#7d5718"/>
-                  <stop offset=".86" stop-color="#c99a47"/>
-                  <stop offset="1" stop-color="#3f2b0c"/>
-                </linearGradient>
-                <!-- Paper label wrapped around a cylinder -->
-                <linearGradient id="gLabel" x1="0" x2="1">
-                  <stop offset="0" stop-color="#8f8262"/>
-                  <stop offset=".12" stop-color="#d9cdb0"/>
-                  <stop offset=".35" stop-color="#f7efdc"/>
-                  <stop offset=".6" stop-color="#efe4c9"/>
-                  <stop offset=".88" stop-color="#bfb18e"/>
-                  <stop offset="1" stop-color="#7c7053"/>
-                </linearGradient>
-                <linearGradient id="gGoldInk" x1="0" x2="1">
-                  <stop offset="0" stop-color="#7a5519"/><stop offset=".4" stop-color="#c99a47"/><stop offset=".6" stop-color="#9a6d22"/><stop offset="1" stop-color="#6b4a14"/>
-                </linearGradient>
-                <radialGradient id="gContact">
-                  <stop offset="0" stop-color="#000" stop-opacity=".7"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
-                </radialGradient>
-                <!-- Drink -->
-                <linearGradient id="gAmber" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#d48a2c"/><stop offset=".5" stop-color="#9c5217"/><stop offset="1" stop-color="#5e2a0a"/>
-                </linearGradient>
-                <linearGradient id="gAmberEdge" x1="0" x2="1">
-                  <stop offset="0" stop-color="#3a1a05" stop-opacity=".55"/><stop offset=".22" stop-color="#3a1a05" stop-opacity="0"/>
-                  <stop offset=".7" stop-color="#fff2c8" stop-opacity=".12"/><stop offset=".85" stop-color="#3a1a05" stop-opacity="0"/>
-                  <stop offset="1" stop-color="#3a1a05" stop-opacity=".5"/>
-                </linearGradient>
-                <linearGradient id="gStream" x1="0" x2="1">
-                  <stop offset="0" stop-color="#9a5118" stop-opacity=".9"/><stop offset=".35" stop-color="#f3c06a"/><stop offset=".55" stop-color="#fff0c4"/><stop offset="1" stop-color="#a65a1b" stop-opacity=".9"/>
-                </linearGradient>
-                <linearGradient id="gIce" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/>
-                </linearGradient>
-                <!-- Tumbler -->
-                <linearGradient id="gGlass" x1="0" x2="1">
-                  <stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".1" stop-color="#fff" stop-opacity=".05"/>
-                  <stop offset=".5" stop-color="#fff" stop-opacity=".02"/><stop offset=".85" stop-color="#fff" stop-opacity=".07"/>
-                  <stop offset="1" stop-color="#fff" stop-opacity=".22"/>
-                </linearGradient>
-                <linearGradient id="gGlassBase" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".22"/>
-                </linearGradient>
-                <radialGradient id="gGlow">
-                  <stop offset="0" stop-color="#f0b450" stop-opacity=".5"/><stop offset="1" stop-color="#f0b450" stop-opacity="0"/>
-                </radialGradient>
-                <clipPath id="glassClip"><path d="M64 334 L74 450 Q120 456 166 450 L176 334 Z"/></clipPath>
-                <clipPath id="bottleClip"><path id="bottleShape" d="M-8.5 4 L-9.5 72 C-10 96 -41 104 -42 136 L-42 288 Q-42 300 -30 300 L30 300 Q42 300 42 288 L42 136 C41 104 10 96 9.5 72 L8.5 4 Z"/></clipPath>
-      <!-- The bottle, drawn once and reused: its mouth is at 0,0 so it tilts around the pouring point -->
-      <g id="bottleArt">
-                <g clip-path="url(#bottleClip)">
-                  <rect x="-45" y="0" width="90" height="302" fill="url(#gBody)"/>
-                  <rect x="-45" y="0" width="90" height="302" fill="url(#gBodyV)"/>
-                  <!-- thick glass base and punt -->
-                  <rect x="-45" y="280" width="90" height="22" fill="url(#gBase)"/>
-                  <path d="M-34 301 Q0 284 34 301" stroke="#bff0d2" stroke-opacity=".3" stroke-width="1.5" fill="none"/>
-                  <!-- reflections -->
-                  <rect x="-31" y="126" width="7" height="160" rx="3.5" fill="url(#gSpec)"/>
-                  <rect x="-21" y="134" width="2" height="140" rx="1" fill="url(#gSpec)" opacity=".45"/>
-                  <rect x="31" y="132" width="4" height="150" rx="2" fill="url(#gSpec)" opacity=".35"/>
-                  <path d="M-33 118 C-26 106 -16 100 -10.5 90" stroke="#fff" stroke-opacity=".38" stroke-width="3" fill="none" stroke-linecap="round"/>
-                  <rect x="-6.5" y="58" width="2.5" height="36" rx="1.2" fill="url(#gSpec)" opacity=".8"/>
-                  <!-- rim light along the edges -->
-                  <use href="#bottleShape" fill="none" stroke="#7fd0a6" stroke-opacity=".22" stroke-width="2"/>
-                </g>
-
-                <!-- neck collar -->
-                <path d="M-9.6 64 Q0 66 9.6 64 L9.8 76 Q0 78 -9.8 76 Z" fill="url(#gLabel)"/>
-                <path d="M-9.6 66.5 Q0 68.5 9.6 66.5 M-9.8 73.5 Q0 75.5 9.8 73.5" stroke="url(#gGoldInk)" stroke-width=".8" fill="none"/>
-
-                <!-- foil capsule -->
-                <path d="M-9.5 3 Q-9.5 0 -7 0 L7 0 Q9.5 0 9.5 3 L10.2 52 Q0 54.5 -10.2 52 Z" fill="url(#gFoil)"/>
-                <path d="M-9.6 6 H9.6 M-9.7 9 H9.7 M-9.7 12 H9.7" stroke="#000" stroke-opacity=".22" stroke-width=".7"/>
-                <path d="M-10.2 48 Q0 50.5 10.2 48 L10.2 52 Q0 54.5 -10.2 52 Z" fill="#000" fill-opacity=".28"/>
-                <ellipse cx="0" cy=".6" rx="8.2" ry="1.4" fill="#f6d58a" opacity=".85"/>
-
-                <!-- body label, curved to the bottle -->
-                <path d="M-39 168 Q0 174 39 168 L39 258 Q0 264 -39 258 Z" fill="url(#gLabel)"/>
-                <path d="M-34 174 Q0 179.5 34 174 L34 252.5 Q0 258 -34 252.5 Z" fill="none" stroke="url(#gGoldInk)" stroke-width=".9"/>
-                <text x="0" y="194" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600" font-size="6" letter-spacing="2" fill="#5b4a2a">SINCE 1908</text>
-                <text x="0" y="217" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="700" font-size="17" fill="#1f160a">Cap</text>
-                <text x="0" y="236" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-weight="700" font-size="17" fill="url(#gGoldInk)">d’Or</text>
-                <path d="M-16 243 Q0 245 16 243" stroke="url(#gGoldInk)" stroke-width=".8" fill="none"/>
-                <text x="0" y="251" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="500" font-size="4.6" letter-spacing="1.4" fill="#5b4a2a">DOWNTOWN CAIRO</text>
-                <rect x="-31" y="170" width="5" height="90" fill="#fff" opacity=".12"/>
-      </g>
       <!-- small bottle for the ribbons -->
       <symbol id="icoBottle" viewBox="0 0 12 32"><path d="M4.2 0h3.6v2.2h-.4v5.4c0 1.3 4.1 2.9 4.1 7.2V29.8A2.2 2.2 0 0 1 9.3 32H2.7A2.2 2.2 0 0 1 .5 29.8V14.8c0-4.3 4.1-5.9 4.1-7.2V2.2h-.4z"/></symbol>
     </defs>
@@ -644,41 +508,6 @@
   <main id="main">
     <section class="hero" id="top" aria-labelledby="heroTitle">
       <div class="hero-bg parallax" id="heroBg" data-speed="-.25"></div>
-      <div class="hero-art l parallax" data-speed=".12" aria-hidden="true">
-        <svg viewBox="40 300 160 175" focusable="false">
-          <ellipse cx="120" cy="464" rx="72" ry="8" fill="url(#gContact)"/>
-              <!-- glass contents -->
-              <g clip-path="url(#glassClip)">
-                <g id="liquid" style="transform: translateY(32px)">
-                  <rect x="40" y="334" width="160" height="200" fill="url(#gAmber)"/>
-                  <rect x="40" y="334" width="160" height="200" fill="url(#gAmberEdge)"/>
-                  <ellipse cx="120" cy="334" rx="62" ry="5.5" fill="#e9a849"/>
-                  <g transform="rotate(12 101 346)">
-                    <rect x="88" y="334" width="26" height="24" rx="4" fill="url(#gIce)" stroke="#fff" stroke-opacity=".5" stroke-width=".8"/>
-                    <path d="M91 337 L110 337" stroke="#fff" stroke-opacity=".6" stroke-width="1.2" stroke-linecap="round"/>
-                  </g>
-                  <g transform="rotate(-9 134 349)">
-                    <rect x="122" y="338" width="24" height="22" rx="4" fill="url(#gIce)" stroke="#fff" stroke-opacity=".45" stroke-width=".8"/>
-                    <path d="M125 341 L142 341" stroke="#fff" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"/>
-                  </g>
-                </g>
-              </g>
-
-              <!-- tumbler: rim, walls, thick base and reflections -->
-              <path d="M60 330 L70 452 Q120 460 170 452 L180 330 Q120 338 60 330 Z" fill="url(#gGlass)"/>
-              <path d="M70 446 Q120 454 170 446 L170.5 452 Q120 460 69.5 452 Z" fill="url(#gGlassBase)"/>
-              <path d="M70 452 L71 458 Q120 467 169 458 L170 452 Q120 460 70 452 Z" fill="#fff" fill-opacity=".16"/>
-              <path d="M60 330 L70 452 M180 330 L170 452" stroke="#fff" stroke-opacity=".28" stroke-width="1.2" fill="none"/>
-              <ellipse cx="120" cy="330" rx="60" ry="5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.3"/>
-              <path d="M68 340 L76 440" stroke="url(#gSpecH)" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/>
-              <path d="M79 342 L85 430" stroke="#fff" stroke-opacity=".12" stroke-width="2" stroke-linecap="round"/>
-              <path d="M170 342 L163 440" stroke="#fff" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/>
-
-        </svg>
-      </div>
-      <div class="hero-art r parallax" data-speed=".2" aria-hidden="true">
-        <svg viewBox="-46 -4 92 308" focusable="false"><use href="#bottleArt"/></svg>
-      </div>
       <div class="hero-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div class="wrap hero-inner">
         <span class="eyebrow" data-reveal style="--d:1">Since 1908 · Downtown Cairo</span>
@@ -716,7 +545,7 @@
         </div>
         <div class="about-art" aria-hidden="true">
           <div class="art" data-photo="place"><div class="art-inner art-1908 parallax" data-speed=".08"><b>1908</b><small>Downtown Cairo</small></div></div>
-          <div class="art"><div class="art-inner art-bottle parallax" data-speed="-.06"><svg viewBox="-46 -4 92 308" focusable="false"><use href="#bottleArt"/></svg></div></div>
+          <div class="art"><div class="art-inner art-logo parallax" data-speed="-.06"><img src="logo.svg" alt="" width="769" height="769" decoding="async"></div></div>
         </div>
       </div>
     </section>
@@ -873,7 +702,7 @@
     <div class="wrap">
       <div class="foot-top">
         <div>
-          <div class="seal" aria-hidden="true"><span>1908</span></div>
+          <img class="seal-logo" src="logo.svg" alt="" width="88" height="88" decoding="async">
           <div class="foot-logo" translate="no">Cap <em>d’Or</em></div>
           <p class="tagline">Serving memories throughout the decades. Since 1908.</p>
         </div>
@@ -1331,10 +1160,13 @@
     // Optional photos
     (function () {
       const p = CONFIG.photos || {};
-      if (p.hero) { const bg = $('#heroBg'); bg.classList.add('photo'); bg.style.backgroundImage = `url("${p.hero}")`; document.body.classList.add('has-hero-photo'); }
+      // Computers and tablets get the sharper, upscaled version (name@2x.jpg); phones get the lighter one.
+      const big = document.documentElement.classList.contains('is-desktop');
+      const pick = src => (big && /^photos\/[^@]+\.jpg$/.test(src) ? src.replace(/\.jpg$/, '@2x.jpg') : src);
+      if (p.hero) { const bg = $('#heroBg'); bg.classList.add('photo'); bg.style.backgroundImage = `url("${pick(p.hero)}")`; document.body.classList.add('has-hero-photo'); }
       document.querySelectorAll('[data-photo]').forEach(a => {
         const src = p[a.dataset.photo]; if (!src) return;
-        a.classList.add('photo'); a.querySelector('.art-inner').style.backgroundImage = `url("${src}")`;
+        a.classList.add('photo'); a.querySelector('.art-inner').style.backgroundImage = `url("${pick(src)}")`;
       });
     })();
 
