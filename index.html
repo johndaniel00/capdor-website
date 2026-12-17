@@ -270,8 +270,26 @@
     .events .empty a { color: var(--gold-2); }
 
     /* booking: cream card with a dotted inner frame over a moving backdrop */
-    .book-sec { position: relative; overflow: hidden; isolation: isolate; padding: clamp(90px, 12vw, 160px) 0; }
-    .book-bg { position: absolute; inset: -25% 0; z-index: -1; background:
+    /* Booking opens as its own page over the site, only from a "Book a Table" link */
+    .book-sec { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0;
+      padding: 0 0 clamp(40px, 8vw, 100px); background: var(--bg); color: var(--text); overflow-y: auto; overscroll-behavior: contain; isolation: isolate; }
+    .book-sec:not([open]) { display: none; }
+    .book-sec::backdrop { background: var(--bg); }
+    .book-bar { position: sticky; top: 0; z-index: 5; height: var(--head-h); background: rgba(20, 17, 13, .9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); margin-bottom: clamp(24px, 5vw, 60px); }
+    .book-bar::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: var(--hair); opacity: .6; }
+    .book-bar .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+    .book-close { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 4px; background: none; border: 0; color: var(--text); cursor: pointer;
+      font: 600 .72rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; }
+    .book-close i { position: relative; width: 22px; height: 22px; }
+    .book-close i::before, .book-close i::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: currentColor; transform: rotate(45deg); }
+    .book-close i::after { transform: rotate(-45deg); }
+    .book-close:hover { color: var(--gold-2); }
+    .js:not(.rm) .book-sec[open] .card { animation: bookIn .7s var(--ease) both; }
+    .js:not(.rm) .book-sec[open] { animation: fadeIn .35s ease both; }
+    @keyframes bookIn { from { opacity: 0; transform: translateY(28px); } }
+    @keyframes fadeIn { from { opacity: 0; } }
+    [data-book-open] body { overflow: hidden; }
+    .book-bg { position: fixed; inset: 0; z-index: -1; background:
       radial-gradient(40% 40% at 20% 30%, rgba(142, 42, 34, .65), transparent 70%),
       radial-gradient(35% 40% at 85% 70%, rgba(217, 164, 65, .25), transparent 70%),
       var(--bg); }
@@ -592,12 +610,18 @@
 
     <div class="ribbon-clip" aria-hidden="true"><div class="ribbon tilt"><div class="ribbon-track" id="ribbonHours" data-ribbon="Open every day|Serving memories throughout the decades" data-dir="1"></div></div></div>
 
-    <section class="book-sec" id="book" aria-labelledby="bookTitle">
-      <div class="book-bg parallax" data-speed="-.3" aria-hidden="true">
+    <dialog class="book-sec" id="book" aria-labelledby="bookTitle">
+      <div class="book-bg" aria-hidden="true">
         <svg focusable="false"><defs><pattern id="pBottles" width="90" height="120" patternUnits="userSpaceOnUse"><use href="#icoBottle" x="39" y="44" width="12" height="32" fill="#f3ead9"/></pattern></defs><rect width="100%" height="100%" fill="url(#pBottles)"/></svg>
       </div>
+      <div class="book-bar">
+        <div class="wrap">
+          <span class="logo" translate="no">Cap <em>d’Or</em></span>
+          <button class="book-close" type="button" id="bookClose" aria-label="Close booking"><span aria-hidden="true">Close</span><i aria-hidden="true"></i></button>
+        </div>
+      </div>
       <div class="wrap">
-        <div class="card" data-reveal>
+        <div class="card">
           <span class="card-corner" aria-hidden="true"></span><span class="card-corner" aria-hidden="true"></span><span class="card-corner" aria-hidden="true"></span><span class="card-corner" aria-hidden="true"></span>
           <div class="book">
             <div class="book-info">
@@ -665,7 +689,7 @@
           </div>
         </div>
       </div>
-    </section>
+    </dialog>
 
     <section class="section alt" id="visit" aria-labelledby="visitTitle">
       <div class="wrap">
@@ -1271,12 +1295,39 @@
     mnav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
     addEventListener('keydown', e => { if (e.key === 'Escape' && burger.getAttribute('aria-expanded') === 'true') { setMenu(false); burger.focus(); } });
 
+    // Booking page: opened only by a "Book a Table" link (#book), closed with Close, Escape or the back button.
+    const book = $('#book');
+    let bookReturn = null;
+    function openBook(push) {
+      if (book.open) return;
+      bookReturn = document.activeElement;
+      if (typeof book.showModal === 'function') book.showModal(); else book.setAttribute('open', '');
+      document.documentElement.setAttribute('data-book-open', '');
+      book.scrollTop = 0;
+      if (push) setAddress('#book', true);
+      setTimeout(() => $('#bookTitle').focus({ preventScroll: true }), 0);
+    }
+    function closeBook(fromHistory) {
+      if (!book.open) return;
+      if (typeof book.close === 'function') book.close(); else book.removeAttribute('open');
+      document.documentElement.removeAttribute('data-book-open');
+      if (!fromHistory) setAddress(location.pathname + location.search, false);
+      if (bookReturn && document.contains(bookReturn)) bookReturn.focus({ preventScroll: true });
+    }
+    $('#bookTitle').setAttribute('tabindex', '-1');
+    $('#bookClose').addEventListener('click', () => closeBook(false));
+    book.addEventListener('cancel', e => { e.preventDefault(); closeBook(false); });   // Escape
+    addEventListener('popstate', () => { if (location.hash === '#book') openBook(false); else closeBook(true); });
+    if (location.hash === '#book') openBook(false);
+
     // In-page links scroll here instead of navigating: some previews and embeds would load a blank page otherwise.
     document.addEventListener('click', e => {
       const a = e.target.closest('a[href^="#"]');
       if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const hash = a.getAttribute('href');
       if (hash === '#') { e.preventDefault(); return; }
+      if (hash === '#book') { e.preventDefault(); openBook(true); return; }
+      if (book.open) closeBook(false);
       const target = hash === '#top' ? document.body : document.getElementById(hash.slice(1));
       if (!target) return;
       e.preventDefault();
