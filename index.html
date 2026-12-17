@@ -250,7 +250,9 @@
     .note { margin-top: 24px; font-size: .9rem; }
 
     /* events */
-    .ev-sub { font: 600 .72rem/1 var(--sans); letter-spacing: .26em; text-transform: uppercase; color: var(--gold); margin: 0 0 6px; }
+    .ev-sub { font: 600 .72rem/1 var(--sans); letter-spacing: .26em; text-transform: uppercase; color: var(--gold); margin: 0 0 18px; }
+    /* more air between the section intro and the "Coming Up" list */
+    #events .sec-head { margin-bottom: clamp(72px, 9vw, 110px); }
     .ev-sub + .events { margin-bottom: 64px; }
     .events { border-top: 1px solid var(--line); }
     .event { display: grid; grid-template-columns: 220px 1fr; gap: 24px 40px; padding: 34px 0; border-bottom: 1px solid var(--line); }
@@ -375,6 +377,7 @@
     .is-phone .about, .is-phone .visit, .is-phone .menu-layout, .is-phone .book,
     .is-phone .sec-head.split2, .is-phone .menu-grid, .is-phone .grid, .is-phone .foot-top { grid-template-columns: 1fr; }
     .is-phone .about-text, .is-phone .tabs { position: static; }
+    .is-phone .sec-head.split2 { gap: 22px; }
     .is-phone .about-art { grid-template-columns: 1fr; }
     .is-phone .about-art .art:nth-child(2) { width: 80%; margin-top: -60px; }
     .is-phone .tabs { display: flex; overflow-x: auto; border: 0; gap: 8px; scroll-snap-type: x proximity; scrollbar-width: none; margin-inline: calc(-1 * clamp(20px, 5vw, 56px)); padding-inline: clamp(20px, 5vw, 56px); }
