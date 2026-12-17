@@ -9,6 +9,32 @@
   <script>
     document.documentElement.classList.add('js');
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('rm');
+    // Phone or computer? Decided once from the device (not the window size), so the layout never flips while you browse.
+    (function () {
+      const root = document.documentElement, ua = navigator.userAgent || '';
+      const mm = q => !!(window.matchMedia && matchMedia(q).matches);
+      const uaPhone = navigator.userAgentData && typeof navigator.userAgentData.mobile === 'boolean'
+        ? navigator.userAgentData.mobile
+        : /iPhone|iPod|Android.+Mobile|Windows Phone|IEMobile|BlackBerry|Opera Mini|Mobile Safari(?!.*iPad)/i.test(ua) && !/iPad|Tablet/i.test(ua);
+      const touchOnly = mm('(pointer: coarse)') && !mm('(any-pointer: fine)');
+      const shortSide = Math.min(screen.width || 0, screen.height || 0) || Math.min(innerWidth, innerHeight);
+      const tablet = /iPad|Tablet/i.test(ua) || shortSide >= 600;
+      // Phones have a short side under 600px. "Request desktop site" on a phone still reports a small,
+      // touch-only screen, so it stays on the phone layout. Tablets get the desktop layout.
+      const phone = !tablet && (uaPhone || touchOnly);
+      root.classList.add(phone ? 'is-phone' : 'is-desktop');
+      root.dataset.device = phone ? 'phone' : 'desktop';
+      if (phone) return;
+      // Desktop layout in a narrow window or on a tablet: shrink it to fit instead of switching layouts.
+      const DESIGN = 1080;
+      const fit = () => {
+        const w = document.documentElement.clientWidth || innerWidth;
+        const z = w < DESIGN ? w / DESIGN : 1;
+        root.style.zoom = z === 1 ? '' : String(z);
+        root.style.setProperty('--zoom', String(z));
+      };
+      fit(); addEventListener('resize', fit);
+    })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -334,46 +360,123 @@
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
     }
 
-    /* ---------- smaller screens ---------- */
-    @media (max-width: 980px) {
-      .nav, .head .btn { display: none; }
-      .burger { display: block; }
-      .about, .visit, .menu-layout, .book { grid-template-columns: 1fr; }
-      .about-text, .tabs { position: static; }
-      .about-art { grid-template-columns: 1fr 1fr; }
-      .about-art .art:nth-child(2) { width: auto; margin-top: 60px; }
-      .foot-top { grid-template-columns: 1fr 1fr; }
-      .foot-top > :first-child { grid-column: 1 / -1; }
-      .sec-head.split2 { grid-template-columns: 1fr; }
-      .tabs { display: flex; overflow-x: auto; border: 0; gap: 8px; scroll-snap-type: x proximity; scrollbar-width: none; margin-inline: calc(-1 * clamp(20px, 5vw, 56px)); padding-inline: clamp(20px, 5vw, 56px); }
-      .tabs::-webkit-scrollbar { display: none; }
-      .tab { width: auto; flex: none; grid-template-columns: auto auto; padding: 12px 16px; border: 1px solid var(--line); scroll-snap-align: start; }
-      .tab-arrow { display: none; }
-      .tab-name { font-size: 1.3rem; }
-      .tab[aria-selected="true"] { border-color: var(--gold); background: rgba(217, 164, 65, .08); }
-      .tab[aria-selected="true"] .tab-name { transform: none; }
-    }
-    @media (max-width: 680px) {
-      :root { --head-h: 64px; }
-      .menu-grid, .grid { grid-template-columns: 1fr; }
-      .event { grid-template-columns: 1fr; gap: 14px; }
-      .hero-art { bottom: 150px; }
-      .hero-art.l { display: none; }
-      .hero-art.r { height: min(30vh, 260px); right: -14px; }
-      .js:not(.rm) .ready .hero-art { opacity: .75; }
-      .hero-inner { padding-bottom: 170px; }
-      .hero-facts .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-      .hero-facts .wrap > :last-child { grid-column: 1 / -1; }
-      .about-art { grid-template-columns: 1fr; }
-      .about-art .art:nth-child(2) { width: 80%; margin-top: -60px; }
-      .card { padding: 40px 22px; }
-      .card::before { inset: 8px; }
-      .foot-top { grid-template-columns: 1fr; }
-      .ribbon { padding: 16px 0; }
-    }
-    @media (max-width: 680px) and (max-height: 760px) { .hero .desc { display: none; } }
+    /* =====================================================================
+       Two layouts, chosen once from the device itself (see the script at the top), never from the window size,
+       so a phone never gets the desktop layout and a computer never gets the phone one.
+       ===================================================================== */
+
+    /* ---------- desktop and laptop ---------- */
+    .is-desktop { scrollbar-color: #4a3c24 #0e0c09; }
+    .is-desktop .hero { min-height: calc(100svh / var(--zoom, 1)); }
+    .is-desktop .tab:hover .tab-name { transform: translateX(4px); }
+    .is-desktop .item { transition: background-color .3s; }
+    .is-desktop .item:hover .item-name { color: var(--gold-2); }
+    .is-desktop .points li { transition: border-color .4s; }
+    .is-desktop .points li:hover { border-bottom-color: rgba(217, 164, 65, .45); }
+
+    /* ---------- phone ---------- */
+    .is-phone { --head-h: 64px; }
+    .is-phone .nav, .is-phone .head .btn { display: none; }
+    .is-phone .burger { display: block; }
+    .is-phone .about, .is-phone .visit, .is-phone .menu-layout, .is-phone .book,
+    .is-phone .sec-head.split2, .is-phone .menu-grid, .is-phone .grid, .is-phone .foot-top { grid-template-columns: 1fr; }
+    .is-phone .about-text, .is-phone .tabs { position: static; }
+    .is-phone .about-art { grid-template-columns: 1fr; }
+    .is-phone .about-art .art:nth-child(2) { width: 80%; margin-top: -60px; }
+    .is-phone .tabs { display: flex; overflow-x: auto; border: 0; gap: 8px; scroll-snap-type: x proximity; scrollbar-width: none; margin-inline: calc(-1 * clamp(20px, 5vw, 56px)); padding-inline: clamp(20px, 5vw, 56px); }
+    .is-phone .tabs::-webkit-scrollbar { display: none; }
+    .is-phone .tab { width: auto; flex: none; grid-template-columns: auto auto; padding: 12px 16px; border: 1px solid var(--line); scroll-snap-align: start; }
+    .is-phone .tab-arrow { display: none; }
+    .is-phone .tab-name { font-size: 1.3rem; }
+    .is-phone .tab[aria-selected="true"] { border-color: var(--gold); background: rgba(217, 164, 65, .08); }
+    .is-phone .tab[aria-selected="true"] .tab-name { transform: none; }
+    .is-phone .event { grid-template-columns: 1fr; gap: 14px; }
+    .is-phone .hero-art { bottom: 150px; }
+    .is-phone .hero-art.l { display: none; }
+    .is-phone .hero-art.r { height: min(30vh, 260px); right: -14px; }
+    html.is-phone:not(.rm) .ready .hero-art { opacity: .75; }
+    .is-phone .hero-inner { padding-bottom: 170px; }
+    .is-phone .hero-facts .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .is-phone .hero-facts .wrap > :last-child { grid-column: 1 / -1; }
+    .is-phone .card { padding: 40px 22px; }
+    .is-phone .card::before { inset: 8px; }
+    .is-phone .ribbon { padding: 16px 0; }
+    .is-phone .hero-frame { inset: calc(var(--head-h) + 8px) 10px 10px; }
+    @media (max-height: 760px) { .is-phone .hero .desc { display: none; } }
     @media (max-height: 620px) { .hero-art { display: none; } }
-    @media (max-width: 420px) { .hero .eyebrow::before { display: none; } .hero .eyebrow { letter-spacing: .2em; } }
+    @media (max-width: 420px) { .is-phone .hero .eyebrow::before { display: none; } .is-phone .hero .eyebrow { letter-spacing: .2em; } }
+
+    /* =====================================================================
+       Black and gold: hairlines, fine frames and a soft sheen. Quiet on purpose.
+       ===================================================================== */
+    :root {
+      --gold-grad: linear-gradient(100deg, #a8772a 0%, #d9a441 28%, #f0c46a 50%, #d9a441 72%, #a8772a 100%);
+      --hair: linear-gradient(90deg, transparent, rgba(217, 164, 65, .55) 20%, rgba(240, 196, 106, .8) 50%, rgba(217, 164, 65, .55) 80%, transparent);
+    }
+    /* gold words in the headings */
+    .display em, .hero h1 em, .display em .w > span, .hero h1 em .w > span, .foot-logo em, .logo em {
+      background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .card .display em, .card .display em .w > span { background: none; color: var(--red); }
+    /* header: a gold hairline once it turns solid */
+    .head::after { content: ""; position: absolute; inset: auto 0 -1px; height: 1px; background: var(--hair); opacity: 0; transition: opacity .4s; }
+    .head.solid { border-color: transparent; }
+    .head.solid::after { opacity: .6; }
+    /* the top of the page sits in a fine gold frame with deco corners */
+    .hero-frame { position: absolute; inset: calc(var(--head-h) + 14px) 22px 22px; z-index: 0; pointer-events: none; border: 1px solid rgba(217, 164, 65, .22); }
+    .hero-frame i { position: absolute; width: 18px; height: 18px; border: 1px solid rgba(240, 196, 106, .7); }
+    .hero-frame i:nth-child(1) { top: -5px; left: -5px; border-width: 1px 0 0 1px; }
+    .hero-frame i:nth-child(2) { top: -5px; right: -5px; border-width: 1px 1px 0 0; }
+    .hero-frame i:nth-child(3) { bottom: -5px; left: -5px; border-width: 0 0 1px 1px; }
+    .hero-frame i:nth-child(4) { bottom: -5px; right: -5px; border-width: 0 1px 1px 0; }
+    .hero-inner, .hero-facts { position: relative; z-index: 1; }
+    .hero-facts { position: absolute; }
+    .hero-facts { border-top-color: rgba(217, 164, 65, .22); }
+    /* a small diamond between hairlines opens each section */
+    .orn { display: flex; align-items: center; justify-content: center; gap: 14px; color: var(--gold); margin: 0 auto clamp(40px, 6vw, 70px); width: min(240px, 60%); }
+    .orn::before, .orn::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(217, 164, 65, .7)); }
+    .orn::after { transform: scaleX(-1); }
+    .orn b { width: 7px; height: 7px; transform: rotate(45deg); border: 1px solid currentColor; }
+    /* ribbons: black type on gold */
+    .ribbon { background: var(--gold-grad); color: var(--ink); box-shadow: inset 0 1px 0 rgba(255, 240, 200, .45), inset 0 -1px 0 rgba(60, 40, 10, .35); }
+    .ribbon-track svg { fill: var(--ink); opacity: .85; }
+    /* buttons: a slow sheen across the gold ones */
+    .btn.primary { background: var(--gold-grad); background-size: 200% 100%; background-position: 0 0; border-color: transparent; position: relative; overflow: hidden; transition: background-position .8s var(--ease), color .3s; }
+    .btn.primary:hover { background: var(--gold-grad); background-size: 200% 100%; background-position: 100% 0; }
+    .btn.primary::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; background: linear-gradient(100deg, transparent, rgba(255, 248, 225, .45), transparent); transform: translateX(-160%) skewX(-20deg); transition: transform .9s var(--ease); pointer-events: none; }
+    .btn.primary:hover::after { transform: translateX(320%) skewX(-20deg); }
+    .btn:not(.primary) { border-color: rgba(217, 164, 65, .45); }
+    .btn:not(.primary):hover { border-color: var(--gold); color: var(--gold-2); }
+    .card .btn.primary { background: var(--ink); color: var(--gold-2); border: 1px solid var(--ink); }
+    .card .btn.primary:hover { background: #000; color: var(--gold-2); }
+    .card .btn:not(.primary) { border-color: rgba(20, 17, 13, .5); }
+    .card .btn:not(.primary):hover { color: var(--ink); border-color: var(--ink); }
+    /* photo and art panels: a fine gold edge inside */
+    .art::after { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(240, 196, 106, .35); pointer-events: none; z-index: 3; }
+    /* booking card: the dotted frame becomes a gold double rule, with deco corners */
+    .card { box-shadow: 0 30px 80px rgba(0, 0, 0, .45); }
+    .card::before { border: 1px solid rgba(168, 119, 42, .7); outline: 1px solid rgba(168, 119, 42, .35); outline-offset: 4px; }
+    .card-corner { position: absolute; width: 22px; height: 22px; border: 1px solid #a8772a; pointer-events: none; }
+    .card-corner:nth-of-type(1) { top: 6px; left: 6px; border-width: 1px 0 0 1px; }
+    .card-corner:nth-of-type(2) { top: 6px; right: 6px; border-width: 1px 1px 0 0; }
+    .card-corner:nth-of-type(3) { bottom: 6px; left: 6px; border-width: 0 0 1px 1px; }
+    .card-corner:nth-of-type(4) { bottom: 6px; right: 6px; border-width: 0 1px 1px 0; }
+    .is-phone .card-corner { display: none; }
+    /* menu: the chosen section gets a gold underline; prices in gold */
+    .tab { position: relative; }
+    .tab::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--gold-grad); transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s var(--ease); }
+    .tab[aria-selected="true"]::after { transform: scaleX(1); }
+    .is-phone .tab::after { display: none; }
+    .item-dots { border-bottom-color: rgba(217, 164, 65, .3); }
+    .event-day { background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .event.past .event-day { background: none; color: var(--muted); }
+    /* footer: gold hairline and a small 1908 seal */
+    footer { position: relative; border-top: 0; }
+    footer::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: var(--hair); opacity: .7; }
+    .seal { width: 74px; height: 74px; border-radius: 50%; border: 1px solid rgba(217, 164, 65, .6); display: grid; place-items: center; margin-bottom: 22px; position: relative; color: var(--gold); }
+    .seal::before { content: ""; position: absolute; inset: 4px; border-radius: 50%; border: 1px solid rgba(217, 164, 65, .3); }
+    .seal span { font: italic 400 1.15rem/1 var(--serif); letter-spacing: .04em; }
+    .foot-bottom { border-top: 0; position: relative; }
   </style>
 </head>
 <body>
@@ -576,6 +679,7 @@
       <div class="hero-art r parallax" data-speed=".2" aria-hidden="true">
         <svg viewBox="-46 -4 92 308" focusable="false"><use href="#bottleArt"/></svg>
       </div>
+      <div class="hero-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div class="wrap hero-inner">
         <span class="eyebrow" data-reveal style="--d:1">Since 1908 · Downtown Cairo</span>
         <h1 id="heroTitle" translate="no" data-split style="--base: 200ms">Cap <em>d’Or</em></h1>
@@ -598,6 +702,7 @@
     <div class="ribbon" aria-hidden="true"><div class="ribbon-track" data-ribbon="Since 1908|Cocktails|Cold Beer|Wine|Spirits|Downtown Cairo" data-dir="-1"></div></div>
 
     <section class="section" id="about" aria-labelledby="aboutTitle">
+      <div class="orn" aria-hidden="true"><b></b></div>
       <div class="wrap about">
         <div class="about-text">
           <span class="eyebrow" data-reveal>The Place</span>
@@ -618,6 +723,7 @@
 
     <section class="section alt" id="menu" aria-labelledby="menuTitle">
       <div class="wrap">
+        <div class="orn" aria-hidden="true"><b></b></div>
         <div class="sec-head split2">
           <div style="display:grid;gap:22px">
             <span class="eyebrow" data-reveal>Menu</span>
@@ -637,6 +743,7 @@
 
     <section class="section" id="events" aria-labelledby="eventsTitle">
       <div class="wrap">
+        <div class="orn" aria-hidden="true"><b></b></div>
         <div class="sec-head split2">
           <div style="display:grid;gap:22px">
             <span class="eyebrow" data-reveal>What’s On</span>
@@ -659,6 +766,7 @@
       </div>
       <div class="wrap">
         <div class="card" data-reveal>
+          <span class="card-corner" aria-hidden="true"></span><span class="card-corner" aria-hidden="true"></span><span class="card-corner" aria-hidden="true"></span><span class="card-corner" aria-hidden="true"></span>
           <div class="book">
             <div class="book-info">
               <span class="eyebrow">Reservations</span>
@@ -729,6 +837,7 @@
 
     <section class="section alt" id="visit" aria-labelledby="visitTitle">
       <div class="wrap">
+        <div class="orn" aria-hidden="true"><b></b></div>
         <div class="sec-head">
           <span class="eyebrow" data-reveal>Visit</span>
           <h2 class="display" id="visitTitle" data-split>Your Table <em>Awaits</em></h2>
@@ -764,6 +873,7 @@
     <div class="wrap">
       <div class="foot-top">
         <div>
+          <div class="seal" aria-hidden="true"><span>1908</span></div>
           <div class="foot-logo" translate="no">Cap <em>d’Or</em></div>
           <p class="tagline">Serving memories throughout the decades. Since 1908.</p>
         </div>
@@ -781,7 +891,7 @@
         <div class="foot-col">
           <h3>Follow</h3>
           <a data-ig-link href="https://www.instagram.com/capdorpub/" translate="no">Instagram</a>
-          <span class="today-hours">Open daily</span>
+          <span>Open <span class="today-hours">daily</span></span>
         </div>
       </div>
       <div class="foot-bottom">
@@ -1275,7 +1385,11 @@
       }), { rootMargin: '0px 0px -8% 0px', threshold: .12 });
       revealables.forEach(n => io.observe(n));
     }
-    requestAnimationFrame(() => document.body.classList.add('ready'));
+    // Everything on the opening screen plays in on load, without waiting to be scrolled to.
+    requestAnimationFrame(() => {
+      document.body.classList.add('ready');
+      document.querySelectorAll('.hero [data-reveal], .hero [data-split]').forEach(n => n.classList.add('in'));
+    });
 
     // Header turns solid after the hero starts to scroll
     const head = $('#head');
@@ -1321,7 +1435,6 @@
     burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
     mnav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
     addEventListener('keydown', e => { if (e.key === 'Escape' && burger.getAttribute('aria-expanded') === 'true') { setMenu(false); burger.focus(); } });
-    matchMedia('(min-width: 981px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
 
     // In-page links scroll here instead of navigating: some previews and embeds would load a blank page otherwise.
     document.addEventListener('click', e => {
