@@ -286,8 +286,8 @@
     .menu-card .note { text-align: center; font-style: italic; }
     .mc-foot { margin-top: 34px; padding-top: 18px; border-top: 1px solid rgba(217, 164, 65, .2); text-align: center; font: 600 0.88rem/1.6 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
     .is-phone .hero .eyebrow { font-size: .86rem; letter-spacing: .14em; white-space: nowrap; }
-    .is-phone .mc-foot span { display: block; }
-    .is-phone .mc-foot .mc-sep { display: none; }
+    .mc-cur { margin-top: 4px; font: italic 400 1rem/1 var(--serif); color: var(--muted); }
+    .menu-card .mc-foot { text-align: right; font: italic 400 .86rem/1.5 var(--serif); letter-spacing: .01em; text-transform: none; color: var(--muted); opacity: .85; margin-top: 28px; padding-top: 14px; }
     .is-phone .menu-card { padding: 34px 22px 26px; }
     .is-phone .menu-card::before { inset: 7px; }
     .is-phone .mc-title { font-size: 2.3rem; }
@@ -642,10 +642,11 @@
               <span class="mc-kicker">Cap d’Or &middot; Since 1908</span>
               <h3 class="mc-title" id="menuCardTitle">Menu</h3>
               <div class="mc-rule" aria-hidden="true"><b></b></div>
+              <span class="mc-cur">Prices in EGP</span>
             </div>
             <div id="menuPanel" role="tabpanel" tabindex="0"></div>
             <p class="note" id="menuNote"></p>
-            <p class="mc-foot"><span>Prices in Egyptian pounds (EGP)</span><span class="mc-sep" aria-hidden="true"> &middot; </span><span>Prices may change</span></p>
+            <p class="mc-foot">Prices may change</p>
           </div>
         </div>
       </div>
