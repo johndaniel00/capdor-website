@@ -92,7 +92,7 @@
     .nav { display: flex; gap: 30px; }
     .nav a { text-decoration: none; font: 500 .74rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--muted); padding: 12px 0; transition: color .3s; }
     .nav a:hover { color: var(--text); }
-    .burger { display: none; width: 48px; height: 48px; margin-right: -12px; border: 0; background: none; color: var(--text); cursor: pointer; position: relative; z-index: 2; }
+    .burger { display: none; width: 48px; height: 48px; margin-right: -10px; border: 0; background: none; color: var(--text); cursor: pointer; position: relative; z-index: 2; }
     .burger i { position: absolute; left: 13px; right: 13px; height: 1px; background: currentColor; transition: transform .35s var(--ease), opacity .2s; }
     .burger i:nth-child(1) { top: 18px; } .burger i:nth-child(2) { top: 24px; } .burger i:nth-child(3) { top: 30px; }
     [data-menu-open] .burger i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
@@ -143,7 +143,9 @@
 
     /* ---------- cream ribbons ---------- */
     .ribbon { background: var(--text); color: var(--ink); overflow: hidden; padding: 20px 0; position: relative; z-index: 2; }
-    .ribbon.tilt { transform: rotate(-2deg); margin: 30px -2vw; }
+    /* the tilted band is wider than the screen, so it sits in a box that trims its ends */
+    .ribbon-clip { overflow: hidden; padding: 40px 0; }
+    .ribbon.tilt { transform: rotate(-2deg); margin: 0 -40px; }
     .ribbon-track { display: flex; width: max-content; gap: 0; will-change: transform; }
     .ribbon-track span { display: inline-flex; align-items: center; gap: 34px; padding-right: 34px; white-space: nowrap; font: italic 300 clamp(1.6rem, 3.4vw, 2.6rem)/1 var(--serif); }
     .ribbon-track svg { width: 12px; height: 32px; fill: var(--red); flex: none; }
@@ -644,7 +646,7 @@
       </div>
     </section>
 
-    <div class="ribbon tilt" aria-hidden="true"><div class="ribbon-track" id="ribbonHours" data-ribbon="Open every day|Serving memories throughout the decades" data-dir="1"></div></div>
+    <div class="ribbon-clip" aria-hidden="true"><div class="ribbon tilt"><div class="ribbon-track" id="ribbonHours" data-ribbon="Open every day|Serving memories throughout the decades" data-dir="1"></div></div></div>
 
     <section class="book-sec" id="book" aria-labelledby="bookTitle">
       <div class="book-bg parallax" data-speed="-.3" aria-hidden="true">
