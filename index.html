@@ -254,6 +254,45 @@
     .tag { margin-left: 8px; font: 600 .6rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
     .js:not(.rm) .item { animation: rise .6s var(--ease) both; animation-delay: calc(var(--i) * 35ms); }
     @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+    /* the printed menu card */
+    .menu-card {
+      position: relative; padding: clamp(36px, 4.5vw, 64px) clamp(28px, 4.5vw, 64px) 36px;
+      background: radial-gradient(120% 80% at 50% 0%, #241e15 0%, #1a160f 55%, #15120d 100%);
+      border: 1px solid rgba(217, 164, 65, .45);
+      box-shadow: 0 30px 80px -40px rgba(0, 0, 0, .8), inset 0 0 60px rgba(0, 0, 0, .35);
+    }
+    .menu-card::before { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(217, 164, 65, .22); pointer-events: none; }
+    .menu-card .card-corner { border-color: var(--gold); top: auto; left: auto; right: auto; bottom: auto; }
+    .menu-card .card-corner:nth-of-type(1) { top: 16px; left: 16px; }
+    .menu-card .card-corner:nth-of-type(2) { top: 16px; right: 16px; }
+    .menu-card .card-corner:nth-of-type(3) { bottom: 16px; left: 16px; }
+    .menu-card .card-corner:nth-of-type(4) { bottom: 16px; right: 16px; }
+    .mc-head { display: grid; justify-items: center; gap: 10px; text-align: center; margin-bottom: 30px; }
+    .mc-logo { width: 56px; height: 56px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(217, 164, 65, .5); }
+    .mc-kicker { font: 600 .66rem/1 var(--sans); letter-spacing: .32em; text-transform: uppercase; color: var(--gold); }
+    .mc-title { font: italic 400 clamp(2.4rem, 3.6vw, 3.4rem)/1 var(--serif); color: var(--text); text-wrap: balance; }
+    .mc-rule { display: flex; align-items: center; gap: 12px; width: min(260px, 70%); }
+    .mc-rule::before, .mc-rule::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+    .mc-rule::after { transform: scaleX(-1); }
+    .mc-rule b { width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg); }
+    .menu-card .menu-group + .menu-group { margin-top: 40px; }
+    .menu-card .menu-group-title { display: flex; align-items: center; gap: 16px; justify-content: center; margin: 0 0 10px; color: var(--gold-2); letter-spacing: .3em; }
+    .menu-card .menu-group-title::before, .menu-card .menu-group-title::after { content: ""; flex: 1; max-width: 120px; height: 1px; background: rgba(217, 164, 65, .4); }
+    .menu-card .item { border-bottom: 0; padding: 13px 0; }
+    .menu-card .item-name { font-size: 1.36rem; letter-spacing: .01em; }
+    .menu-card .item-dots { border-bottom: 2px dotted rgba(217, 164, 65, .35); transform: translateY(-5px); }
+    .menu-card .item-price { font: 500 1.25rem/1 var(--serif); color: var(--gold-2); font-variant-numeric: lining-nums tabular-nums; }
+    .menu-card .item p { font: italic 400 1.02rem/1.4 var(--serif); color: var(--muted); margin-top: 2px; }
+    .menu-card .note { text-align: center; font-style: italic; }
+    .mc-foot { margin-top: 34px; padding-top: 18px; border-top: 1px solid rgba(217, 164, 65, .2); text-align: center; font: 500 .68rem/1.6 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+    .is-phone .mc-foot span { display: block; }
+    .is-phone .mc-foot .mc-sep { display: none; }
+    .is-phone .menu-card { padding: 34px 22px 26px; }
+    .is-phone .menu-card::before { inset: 7px; }
+    .is-phone .mc-title { font-size: 2.3rem; }
+    .is-phone .menu-card .item-name { font-size: 1.18rem; }
+    .is-phone .menu-card .item-price { font-size: 1.1rem; }
+    .is-phone .menu-card .menu-group-title::before, .is-phone .menu-card .menu-group-title::after { max-width: 40px; }
     .note, .empty { color: var(--muted); }
     .note:empty { display: none; }
     .note { margin-top: 24px; font-size: .9rem; }
@@ -589,13 +628,21 @@
             <span class="eyebrow" data-reveal>Menu</span>
             <h2 class="display" id="menuTitle" data-split>What’s on <em>the Table</em></h2>
           </div>
-          <p class="lead" data-reveal style="--d:1">All prices in Egyptian pounds. Prices may change.</p>
+          <p class="lead" data-reveal style="--d:1">Nibbles from the kitchen, classic cocktails, cold beer, spirits and wine.</p>
         </div>
         <div class="menu-layout">
           <div class="tabs" role="tablist" aria-label="Menu sections" id="menuTabs" data-reveal></div>
-          <div>
+          <div class="menu-card" data-reveal>
+            <span class="card-corner" aria-hidden="true"></span><span class="card-corner" aria-hidden="true"></span><span class="card-corner" aria-hidden="true"></span><span class="card-corner" aria-hidden="true"></span>
+            <div class="mc-head">
+              <img class="mc-logo" src="logo.svg" alt="" width="56" height="56">
+              <span class="mc-kicker">Cap d’Or &middot; Since 1908</span>
+              <h3 class="mc-title" id="menuCardTitle">Menu</h3>
+              <div class="mc-rule" aria-hidden="true"><b></b></div>
+            </div>
             <div id="menuPanel" role="tabpanel" tabindex="0"></div>
             <p class="note" id="menuNote"></p>
+            <p class="mc-foot"><span>Prices in Egyptian pounds (EGP)</span><span class="mc-sep" aria-hidden="true"> &middot; </span><span>Prices may change</span></p>
           </div>
         </div>
       </div>
@@ -991,7 +1038,9 @@
             const top = el('div', 'item-top');
             const name = el('span', 'item-name', it.name);
             if (it.tag) name.append(el('span', 'tag', it.tag));
-            top.append(name, el('span', 'item-dots'), el('span', 'item-price', priceLabel(it.price)));
+            const pr = el('span', 'item-price', it.price ? fmtNum.format(it.price) : '—');
+            pr.setAttribute('aria-label', priceLabel(it.price));
+            top.append(name, el('span', 'item-dots'), pr);
             li.append(top);
             if (it.desc) li.append(el('p', '', it.desc));
             ul.append(li);
@@ -1000,6 +1049,7 @@
           return box;
         }));
       }
+      $('#menuCardTitle').textContent = active;
       $('#menuNote').textContent = items.some(i => !i.price) ? 'Prices to be added.' : '';
       if (focus) $(`#tab-${slug(active)}`).focus();
     }
